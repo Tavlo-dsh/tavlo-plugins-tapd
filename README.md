@@ -2,7 +2,7 @@
 
 `@tavlo-dsh/dsh-plugin-tapd` 是一个**带可视化设置的后台桥接插件**，不另做看板。它通过 TAPD 官方 [`GET /stories`](https://open.tapd.cn/document/api-doc/API%E6%96%87%E6%A1%A3/api_reference/story/get_stories.html) 和 [`GET /tasks`](https://open.tapd.cn/document/api-doc/API%E6%96%87%E6%A1%A3/api_reference/task/get_tasks.html)，把符合筛选条件的需求、任务追加到现有 Tavlo「任务」看板。不需要另装 Task Hub。
 
-需要 DSH `0.2.2-rc.1`、Node.js 24+，以及当前 profile 中启用的 Tavlo 任务看板（`TaskService` v1，支持精确来源查询和唯一来源）。安装后桥接默认不运行，不读取 TAPD，也不建卡。
+需要 DSH `>=0.2.2-rc.1 <0.3.0`（已验证支持至 `0.2.2-rc.5`）、Node.js 24+，以及当前 profile 中启用的 Tavlo 任务看板（`TaskService` v1，支持精确来源查询和唯一来源）。安装后桥接默认不运行，不读取 TAPD，也不建卡。
 
 ## 安装与配置
 
@@ -10,7 +10,7 @@
 npm ci
 npm test
 npm pack
-dsh plugin --profile web add ./tavlo-dsh-dsh-plugin-tapd-0.5.2.tgz
+dsh plugin --profile web add ./tavlo-dsh-dsh-plugin-tapd-0.5.3.tgz
 ```
 
 ### 在 DSH 界面配置（推荐）

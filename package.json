@@ -1,6 +1,6 @@
 {
   "name": "@tavlo-dsh/dsh-plugin-tapd",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "将 TAPD 需求和任务单向同步到 Tavlo 任务看板，可按项目指定 DSH 工作区",
   "license": "MIT",
   "repository": {
@@ -35,7 +35,7 @@
     "licenses/"
   ],
   "engines": {
-    "dsh": "0.2.2-rc.1",
+    "dsh": ">=0.2.2-rc.1 <0.3.0",
     "node": ">=24.0.0"
   },
   "dsh": {
@@ -52,9 +52,9 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-client-connection": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-credentials": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-storage-domain": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-client-connection": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-credentials": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-storage-domain": "0.2.2-rc.5",
     "@deepseek-ai/schemastery": "3.19.0",
     "html-to-text": "9.0.5",
     "zod": "4.4.3"
