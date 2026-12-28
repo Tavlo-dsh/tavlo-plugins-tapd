@@ -88,7 +88,12 @@ export async function apply(ctx, config) {
   let tasks
   const workspaceRegistry = () => ctx.get('workspaceRegistry')
   const hasWorkspace = id => Boolean(workspaceRegistry()?.get(id))
-  const settings = await createSettings(ctx.get('credentials'), config, () => Boolean(tasks), () => workspaceRegistry()?.list())
+  const settings = await createSettings(ctx.get('credentials'), config, () => Boolean(tasks), () => {
+    const registry = workspaceRegistry()
+    return registry?.list().map(({ id, title, path, defaultEnvironmentId }) => ({
+      id, title, path: defaultEnvironmentId === undefined ? path : registry.environments.mainDirectory(defaultEnvironmentId),
+    }))
+  })
   let stop, stopping = false, tail = Promise.resolve()
 
   // Serial disposal prevents an old scope and one just saved from writing simultaneously.
